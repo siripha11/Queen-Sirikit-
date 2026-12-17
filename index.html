@@ -32,8 +32,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Prompt','Noto S
 .main{padding:32px clamp(16px,4vw,56px) 104px;max-width:920px;width:100%;margin:0 auto}
 
 /* พื้นหลังโทนไว้อาลัยแบบไล่เฉดในตัว (ถ้ามีไฟล์ bg.jpg ให้เติม url(bg.jpg) ได้) */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 0%,rgba(217,181,107,.12),transparent 58%),linear-gradient(180deg,#232327 0%,#161618 65%,#111113 100%)}
-body.dash::before{background:radial-gradient(circle at 50% 0%,rgba(217,181,107,.08),transparent 60%),linear-gradient(180deg,#1c1c1f 0%,#141416 100%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(18,18,20,.32),rgba(14,14,16,.52)),#141414 url(bg.jpg) center bottom/cover no-repeat}
+body.dash::before{background:linear-gradient(rgba(20,20,22,.88),rgba(16,16,18,.92)),#161616 url(bg.jpg) center bottom/cover no-repeat}
 
 /* หัวเรื่อง */
 h1{margin:0;text-align:center;font-weight:500;line-height:1.38;text-shadow:0 2px 14px rgba(0,0,0,.5)}
@@ -303,10 +303,10 @@ const SVG_ICON = {
 
 /* ===== เว้นโลโก้รายการไว้ดึงจาก GitHub (assets/logos/) ===== */
 const LOGO = {
-  tp: "assets/logos/tp.jpg",
-  world: "assets/logos/world.jpg",
-  tp3: "assets/logos/tp3.jpg",
-  web: "assets/logos/web.jpg"
+  tp: "tp3.png",
+  world: "world.png",
+  tp3: "tp3.png",
+  web: "web.jpg"
 };
 
 const KEY="thaipbs-stats-v1";
