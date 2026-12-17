@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Prompt','Noto S
 .wrap{display:block;min-height:100vh}
 .main{padding:32px clamp(16px,4vw,56px) 104px;max-width:920px;width:100%;margin:0 auto}
 
-/* พื้นหลังโทนไว้อาลัยแบบไล่เฉดในตัว (ถ้ามีไฟล์ bg.jpg ให้เติม url(bg.jpg) ได้) */
+/* พื้นหลังโทนไว้อาลัย */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(18,18,20,.32),rgba(14,14,16,.52)),#141414 url(bg.jpeg) center bottom/cover no-repeat}
 body.dash::before{background:linear-gradient(rgba(20,20,22,.88),rgba(16,16,18,.92)),#161616 url(bg.jpeg) center bottom/cover no-repeat}
 
@@ -42,12 +42,88 @@ h1 b{display:block;font-size:clamp(22px,3.4vw,36px);font-weight:600;color:var(--
 h1 b#t3{font-size:clamp(18px,2.4vw,24px);color:var(--mute);font-weight:500;margin-top:4px}
 h1::after{content:"";display:block;width:120px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
 
-/* หัวตารางและแถว */
+/* หัวตารางและแถว (กดเลือกช่วงเวลาได้) */
 .hd,.row{display:grid;grid-template-columns:178px repeat(3,1fr) 1fr;gap:8px 10px;align-items:center}
 .hd{margin:26px 0 12px}
 .hd div{background:rgba(247,245,240,.94);color:var(--cellink);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;font-weight:500;line-height:1.35;border:1px solid rgba(217,181,107,.45);box-shadow:0 4px 12px rgba(0,0,0,.22)}
 .hd div:first-child{visibility:hidden}
 .hd div:last-child{background:linear-gradient(180deg,#f5e7c4,#e6cf98);color:#1f1b12;font-weight:600;border-color:var(--gold)}
+
+.hd .pbtn{
+  cursor:pointer;
+  transition:transform .15s, box-shadow .15s, background .15s, border-color .15s;
+  user-select:none;
+}
+.hd .pbtn:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold);
+  box-shadow:0 6px 16px rgba(217,181,107,.28);
+}
+.hd .pbtn.active{
+  background:linear-gradient(180deg,#fff3d1 0%,#d9b56b 100%);
+  color:#161208;
+  font-weight:700;
+  border-color:#f5e2b3;
+  box-shadow:0 0 18px rgba(217,181,107,.55);
+  transform:translateY(-2px);
+}
+
+/* เอฟเฟกต์จางข้อมูลเมื่อกรองช่วงเวลา */
+.dimmed{opacity:.32;transition:opacity .2s ease}
+.v-focus{box-shadow:0 0 14px rgba(217,181,107,.4);border-color:var(--gold) !important}
+
+/* แถบแจ้งเตือนช่วงเวลาที่กำลังดู */
+.f-banner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:14px 0 18px;
+  padding:9px 16px;
+  border-radius:999px;
+  background:rgba(217,181,107,.14);
+  border:1px solid rgba(217,181,107,.45);
+  color:var(--gold-soft);
+  font-size:13px;
+}
+.f-banner button{
+  background:var(--gold);
+  color:#161208;
+  border:0;
+  border-radius:999px;
+  padding:4px 12px;
+  font:600 12px 'Prompt',sans-serif;
+  cursor:pointer;
+}
+.f-banner button:hover{background:var(--gold-soft)}
+
+/* ตัวกรองช่วงเวลาในหน้า Dashboard */
+.p-pills{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:20px;
+}
+.p-pills button{
+  background:rgba(28,28,32,.9);
+  color:var(--mute);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 16px;
+  font:500 13px 'Prompt',sans-serif;
+  cursor:pointer;
+  transition:all .15s;
+}
+.p-pills button:hover{border-color:var(--gold);color:var(--ink)}
+.p-pills button.active{
+  background:var(--gold);
+  color:#161208;
+  border-color:var(--gold);
+  font-weight:600;
+  box-shadow:0 2px 10px rgba(217,181,107,.35);
+}
 
 /* การ์ดแพลตฟอร์ม */
 .card{
@@ -60,7 +136,7 @@ h1::after{content:"";display:block;width:120px;height:1px;margin:16px auto 0;bac
   margin-bottom:14px;
   overflow-x:auto;
   box-shadow:0 8px 24px rgba(0,0,0,.28);
-  transition:border-color .2s ease;
+  transition:border-color .2s ease, opacity .2s ease;
 }
 .card:hover{border-color:rgba(217,181,107,.55)}
 .card .row+.row{margin-top:12px}
@@ -87,7 +163,7 @@ h1::after{content:"";display:block;width:120px;height:1px;margin:16px auto 0;bac
   width:100%;
   font-variant-numeric:tabular-nums;
   box-shadow:inset 0 1px 2px rgba(0,0,0,.06);
-  transition:border-color .15s, box-shadow .15s;
+  transition:border-color .15s, box-shadow .15s, opacity .2s;
 }
 .span3{grid-column:span 3}
 .v.total{background:var(--cell-tot);border-color:var(--gold);color:#1f1b12;font-weight:600}
@@ -95,7 +171,7 @@ input.v{outline:0}
 input.v:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,181,107,.28)}
 
 /* ===== ลูกเล่นไฮไลต์ยอดสูงสุด (Peak Highlight) ===== */
-.v-wrap{position:relative;display:block}
+.v-wrap{position:relative;display:block;transition:opacity .2s}
 .v.peak{
   background:linear-gradient(180deg,#f6e7c1 0%,#e5c882 100%);
   border-color:#d9b56b;
@@ -185,7 +261,7 @@ body.dash{background:#151517;font-family:'Noto Sans Thai','Prompt',system-ui,san
 body.dash h1{font-family:'Prompt','Noto Sans Thai',system-ui,sans-serif}
 body.dash .main{max-width:1100px;margin:0 auto}
 body.dash .upd{display:none}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
 .dc{background:rgba(30,30,34,.9);border:1px solid var(--line-soft);border-radius:16px;padding:18px 20px;min-width:0;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .kpis .dc{border-top:2px solid var(--gold)}
 .dc h3{margin:0 0 14px;font-size:15.5px;font-weight:600;color:var(--gold-soft)}
@@ -262,32 +338,32 @@ body.dash .upd{display:none}
 <script>
 const DEFAULT_DATA = {
   "version": 1,
-  "rev": 1,
-  "updated": "",
+  "rev": 2,
+  "updated": "17 ธันวาคม 2569",
   "title": ["สถิติรับชม ถ่ายทอดสด", "พระราชพิธีอัญเชิญพระโกศพระบรมศพ", "วันพุธ 16 ธันวาคม 2569"],
   "periods": ["ช่วงที่ 1\n6:00 - 13:00 น.", "ช่วงที่ 2\n13:00 - 20:00 น.", "ช่วงที่ 3\n20:00 - 23:00 น."],
   "sections": [
     {"name": "Facebook", "mode": "periods", "lines": [
-      {"l": "Thai PBS (TH)", "v": ["", "", ""], "t": ""},
-      {"l": "Thai PBS World (EN)", "v": ["", "", ""], "t": ""}]},
+      {"l": "Thai PBS (TH)", "v": ["696,950", "40,824", "223,896"], "t": "961,670"},
+      {"l": "Thai PBS World (EN)", "v": ["85,869", "22,422", "100,153"], "t": "208,444"}]},
     {"name": "YouTube", "mode": "periods", "lines": [
-      {"l": "Thai PBS (TH)", "v": ["", "", ""], "t": ""},
-      {"l": "Thai PBS World (EN)", "v": ["", "", ""], "t": ""}]},
+      {"l": "Thai PBS (TH)", "v": ["153,418", "12,483", "301,447"], "t": "467,348"},
+      {"l": "Thai PBS World (EN)", "v": ["48,909", "13,335", "93,277"], "t": "155,521"}]},
     {"name": "โทรทัศน์", "mode": "single", "lines": [
-      {"l": "Thai PBS 3 (TH/EN)", "v": [""], "t": ""}]},
-    {"name": "เว็บไซต์", "mode": "single", "t": "", "lines": [
-      {"l": "Thai PBS (TH/EN)", "v": [""]},
-      {"l": "Website QueenSirikit (TH/EN)", "v": [""]}]},
+      {"l": "Thai PBS 3 (TH/EN)", "v": ["1,869"], "t": "1,869"}]},
+    {"name": "เว็บไซต์", "mode": "single", "t": "85,694", "lines": [
+      {"l": "Thai PBS (TH/EN)", "v": ["11,218"]},
+      {"l": "Website QueenSirikit (TH/EN)", "v": ["74,476"]}]},
     {"name": "TikTok", "mode": "single", "lines": [
-      {"l": "Thai PBS", "v": [""], "t": ""}]},
+      {"l": "Thai PBS", "v": ["2,580,341"], "t": "2,580,341"}]},
     {"name": "X", "mode": "single", "lines": [
-      {"l": "Thai PBS", "v": [""], "t": ""}]},
-    {"name": "LINE", "mode": "single", "t": "", "lines": [
-      {"l": "Line OA", "v": [""]},
-      {"l": "Line Today", "v": [""]},
-      {"l": "LINE Top Page", "v": [""]}]}
+      {"l": "Thai PBS", "v": ["9,193"], "t": "9,193"}]},
+    {"name": "LINE", "mode": "single", "t": "1,478,491", "lines": [
+      {"l": "Line OA", "v": ["716,158"]},
+      {"l": "Line Today", "v": ["11,550"]},
+      {"l": "LINE Top Page", "v": ["750,783"]}]}
   ],
-  "takeaway": ""
+  "takeaway": "- ยอดรับชมรวม 5,948,571 ครั้ง โดย TikTok เป็นช่องทางหลักอันดับหนึ่ง (43.4%) ตามด้วย LINE (24.9%) และ Facebook (19.7%)\n- การถ่ายทอดสด (Facebook & YouTube) ช่วงที่ 1 (06:00 - 13:00 น.) มียอดรับชมสูงสุด โดย Facebook เด่นช่วงเช้า ส่วน YouTube เด่นช่วงค่ำ (20:00 - 23:00 น.)\n- หน้า LINE Top Page (750,783) และ Line OA (716,158) เป็นตัวขับเคลื่อนหลักของกลุ่ม LINE รวมถึง Website QueenSirikit (74,476) ที่มียอดสูงกว่าเว็บหลักเกือบ 7 เท่า"
 };
 
 /* ===== ไอคอนแพลตฟอร์ม SVG (ฝังในตัวโค้ด) ===== */
@@ -301,7 +377,7 @@ const SVG_ICON = {
   line: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M21 10.5c0 4.14-4.03 7.5-9 7.5-1.1 0-2.16-.17-3.13-.47L4 20l1.15-3.45C3.81 15.16 3 12.94 3 10.5 3 6.36 7.03 3 12 3s9 3.36 9 7.5z"/><text x="12" y="13" text-anchor="middle" fill="#fff" stroke="none" font-size="6.2" font-weight="700" font-family="sans-serif">LINE</text></svg>`
 };
 
-/* ===== เว้นโลโก้รายการไว้ดึงจาก GitHub (assets/logos/) ===== */
+/* ===== โลโก้รายการจาก GitHub ===== */
 const LOGO = {
   tp: "tp.jpg",
   world: "world.png",
@@ -326,6 +402,7 @@ function lineHtml(l, sn) {
 }
 
 let D, admin=false, pwHash, baseRev=0, dlName="";
+let selectedPeriod = null; // null = ทั้งหมด, 0 = ช่วงที่ 1, 1 = ช่วงที่ 2, 2 = ช่วงที่ 3
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -342,12 +419,19 @@ const lineTot=l=>l.t?nz(l.t):l.v.reduce((a,b)=>a+nz(b),0);
 const secTot=s=>s.mode==="periods"?s.lines.reduce((a,l)=>a+lineTot(l),0):s.lines.length===1?lineTot(s.lines[0]):(s.t?nz(s.t):s.lines.reduce((a,l)=>a+nz(l.v[0]),0));
 function autoTotal(vals){const ns=vals.map(num).filter(n=>n!==null);return ns.length?ns.reduce((a,b)=>a+b,0).toLocaleString("en-US"):""}
 
-function cell(val, path, cls = "", tag = "") {
+function setPeriod(p){
+  if(p === null || selectedPeriod === p) selectedPeriod = null;
+  else selectedPeriod = p;
+  render();
+}
+window.setPeriod = setPeriod;
+
+function cell(val, path, cls = "", tag = "", wrapCls = "") {
   const inner = admin
     ? `<input class="v ${cls}" data-p="${path}" value="${esc(val)}" inputmode="numeric">`
     : `<div class="v ${cls}">${esc(val) || "&nbsp;"}</div>`;
-  return tag
-    ? `<div class="v-wrap">${inner}<span class="pk-tag ${tag === "อันดับ 1" ? "all" : ""}">${tag}</span></div>`
+  return (tag || wrapCls)
+    ? `<div class="v-wrap ${wrapCls}">${inner}${tag ? `<span class="pk-tag ${tag === "อันดับ 1" ? "all" : ""}">${tag}</span>` : ""}</div>`
     : inner;
 }
 
@@ -356,21 +440,37 @@ function render() {
   $("#t2").textContent = D.title[1];
   $("#t3").textContent = D.title[2];
 
-  // หาแพลตฟอร์มที่มียอดรวมสูงสุดทั้งหมด (อันดับ 1)
-  const allSecTots = D.sections.map(s => secTot(s));
+  const sp = selectedPeriod;
+  const isFiltered = sp !== null;
+
+  // คำนวณยอดรวมเพื่อติดป้าย "อันดับ 1" (ถ้ากรองช่วงเวลาจะเทียบเฉพาะ Facebook & YouTube)
+  const allSecTots = D.sections.map(s => {
+    if(!isFiltered) return secTot(s);
+    if(s.mode === "periods") return s.lines.reduce((a, l) => a + nz(l.v[sp]), 0);
+    return 0;
+  });
   const maxAllTot = Math.max(...allSecTots, 0);
 
-  let h = `<div class="hd"><div></div>${D.periods.map(p => `<div>${esc(p).replace(/\n/g, "<br>")}</div>`).join("")}<div>Total View</div></div>`;
+  let h = `<div class="hd"><div></div>${D.periods.map((p, i) => `<div class="pbtn ${sp === i ? "active" : ""}" onclick="setPeriod(${i})" title="คลิกเพื่อกรองข้อมูล${esc(p.replace(/\n/g," "))}">${esc(p).replace(/\n/g, "<br>")}</div>`).join("")}<div class="pbtn ${!isFiltered ? "active" : ""}" onclick="setPeriod(null)" title="คลิกเพื่อดูยอดรวมทั้งหมด">Total View</div></div>`;
+
+  if(isFiltered){
+    const [pn, pt] = D.periods[sp].split("\n");
+    h += `<div class="f-banner"><span>กำลังแสดงข้อมูลเฉพาะ <b>${esc(pn)}</b> (${esc(pt || "")}) — ตัวเลขและกราฟทั้งสองหน้าถูกปรับตามช่วงเวลานี้แล้ว</span><button type="button" onclick="setPeriod(null)">ดูรวมทั้งหมด</button></div>`;
+  }
+
   D.sections.forEach((s, si) => {
     const isTopAll = maxAllTot > 0 && allSecTots[si] === maxAllTot;
-    h += `<section class="card"><div class="plat">${icon(s.name)}<span>${esc(s.name)}</span></div>`;
+    const cardDim = isFiltered && s.mode !== "periods" ? "dimmed" : "";
+    h += `<section class="card ${cardDim}"><div class="plat">${icon(s.name)}<span>${esc(s.name)}</span></div>`;
 
     // หาค่าสูงสุดในกลุ่ม single ที่มีหลายช่องย่อย (เช่น เว็บไซต์, LINE)
     const singleVals = s.mode === "single" && s.lines.length > 1 ? s.lines.map(x => nz(x.v[0])) : [];
     const maxSingle = singleVals.length ? Math.max(...singleVals) : 0;
 
     s.lines.forEach((ln, li) => {
-      const tot = s.mode === "periods" ? (ln.t || autoTotal(ln.v)) : "";
+      const tot = s.mode === "periods"
+        ? (isFiltered ? nz(ln.v[sp]).toLocaleString("en-US") : (ln.t || autoTotal(ln.v)))
+        : "";
       h += `<div class="row"><div class="who">${lineHtml(ln.l, s.name)}</div>`;
 
       if (s.mode === "periods") {
@@ -378,12 +478,14 @@ function render() {
         const rowNums = ln.v.map(nz);
         const maxRow = Math.max(...rowNums, 0);
         ln.v.forEach((v, vi) => {
-          const isPeak = maxRow > 0 && nz(v) === maxRow;
-          h += cell(v, `s${si}.${li}.${vi}`, isPeak ? "peak" : "", isPeak ? "★" : "");
+          const isPeak = !isFiltered && maxRow > 0 && nz(v) === maxRow;
+          const isFocus = isFiltered && vi === sp;
+          const wCls = isFiltered && vi !== sp ? "dimmed" : "";
+          h += cell(v, `s${si}.${li}.${vi}`, `${isPeak ? "peak" : ""} ${isFocus ? "v-focus peak" : ""}`, isPeak ? "★" : (isFocus ? "เลือกอยู่" : ""), wCls);
         });
         h += cell(tot, `t${si}.${li}`, `total ${isTopAll ? "top-all" : ""}`, isTopAll ? "อันดับ 1" : "");
       } else {
-        const isSinglePeak = maxSingle > 0 && nz(ln.v[0]) === maxSingle;
+        const isSinglePeak = !isFiltered && maxSingle > 0 && nz(ln.v[0]) === maxSingle;
         h += `<div class="span3">${cell(ln.v[0], `s${si}.${li}.0`, isSinglePeak ? "peak" : "", isSinglePeak ? "★" : "")}</div>`;
         if (li === 0 && s.lines.length === 1) {
           h += cell(ln.t || ln.v[0], `t${si}.0`, `total ${isTopAll ? "top-all" : ""}`, isTopAll ? "อันดับ 1" : "");
@@ -462,34 +564,49 @@ function renderDash(){
  charts.forEach(c=>c.destroy());charts=[];
  if(location.hash!=="#dashboard")return;
  const el=$("#dash"),f=n=>Math.round(n).toLocaleString("en-US");
- const secs=D.sections.map(s=>({n:s.name,v:secTot(s)}));
- const total=secs.reduce((a,b)=>a+b.v,0);
- if(!total){el.innerHTML='<div class="empty">ยังไม่มีตัวเลขให้สรุป<br>ผู้ดูแลกรอกข้อมูลหรือนำเข้าไฟล์ แล้วภาพรวมจะแสดงที่นี่</div>';return}
+ const sp = selectedPeriod;
+ const isFiltered = sp !== null;
+
+ const pillsHtml = `<div class="p-pills">
+  <button type="button" class="${!isFiltered?"active":""}" onclick="setPeriod(null)">รวมทั้งหมด</button>
+  ${D.periods.map((p,i)=>`<button type="button" class="${sp===i?"active":""}" onclick="setPeriod(${i})">${esc(p.split("\n")[0])}</button>`).join("")}
+ </div>`;
+
+ const activeSecs = isFiltered ? D.sections.filter(s => s.mode === "periods") : D.sections;
+ const secs = activeSecs.map(s => ({
+   n: s.name,
+   v: isFiltered ? s.lines.reduce((a,l)=>a+nz(l.v[sp]),0) : secTot(s)
+ }));
+ const total = secs.reduce((a,b)=>a+b.v,0);
+ if(!total){el.innerHTML=pillsHtml+'<div class="empty">ยังไม่มีตัวเลขให้สรุปในช่วงนี้<br>ผู้ดูแลกรอกข้อมูลหรือนำเข้าไฟล์ แล้วภาพรวมจะแสดงที่นี่</div>';return}
  const sorted=[...secs].sort((a,b)=>b.v-a.v),top=sorted[0];
  const pct=v=>(v/total*100).toFixed(1);
  const ps=D.sections.filter(s=>s.mode==="periods");
  const per=D.periods.map((p,i)=>{const[a,b]=p.split("\n");return{n:a,t:b||"",v:ps.reduce((x,s)=>x+s.lines.reduce((y,l)=>y+nz(l.v[i]),0),0)}});
  const pm=Math.max(...per.map(p=>p.v)),pk=per.find(p=>p.v===pm);
- const nLines=D.sections.reduce((a,s)=>a+s.lines.length,0);
- el.innerHTML=`<div class="kpis">
-  <div class="dc"><div class="lb">ยอดรับชมรวมทั้งหมด</div><div class="nm">${f(total)}</div><div class="sb">ทุกแพลตฟอร์มรวมกัน</div></div>
+ const nLines=activeSecs.reduce((a,s)=>a+s.lines.length,0);
+ const [selName, selTime] = isFiltered ? D.periods[sp].split("\n") : ["", ""];
+
+ el.innerHTML=`${pillsHtml}
+ <div class="kpis">
+  <div class="dc"><div class="lb">${isFiltered?`ยอดรับชมรวม (${esc(selName)})`:"ยอดรับชมรวมทั้งหมด"}</div><div class="nm">${f(total)}</div><div class="sb">${isFiltered?`${esc(selTime)} จาก Facebook และ YouTube`:"ทุกแพลตฟอร์มรวมกัน"}</div></div>
   <div class="dc"><div class="lb">แพลตฟอร์มที่มียอดสูงสุด</div><div class="nm">${esc(top.n)}</div><div class="sb">${f(top.v)} (${pct(top.v)}%)</div></div>
-  <div class="dc"><div class="lb">ช่วงเวลาที่รับชมสูงสุด</div><div class="nm">${pm>0?esc(pk.n):"-"}</div><div class="sb">${pm>0?esc(pk.t)+" จาก Facebook และ YouTube":"ยังไม่มีข้อมูลรายช่วง"}</div></div>
-  <div class="dc"><div class="lb">ช่องทางที่ติดตาม</div><div class="nm">${D.sections.length}</div><div class="sb">แพลตฟอร์ม (${nLines} ช่องทางย่อย)</div></div>
+  <div class="dc"><div class="lb">${isFiltered?"ช่วงเวลาที่เลือก":"ช่วงเวลาที่รับชมสูงสุด"}</div><div class="nm">${isFiltered?esc(selName):(pm>0?esc(pk.n):"-")}</div><div class="sb">${isFiltered?esc(selTime):(pm>0?esc(pk.t)+" จาก Facebook และ YouTube":"ยังไม่มีข้อมูลรายช่วง")}</div></div>
+  <div class="dc"><div class="lb">ช่องทางที่แสดงผล</div><div class="nm">${activeSecs.length}</div><div class="sb">แพลตฟอร์ม (${nLines} ช่องทางย่อย)</div></div>
  </div>
  <div class="charts">
-  <div class="dc"><h3>ยอดรับชมแยกตามแพลตฟอร์ม</h3><div class="cw"><canvas id="c1" role="img" aria-label="กราฟแท่งแนวนอนยอดรับชมแยกตามแพลตฟอร์ม"></canvas></div></div>
-  <div class="dc"><h3>สัดส่วนการรับชม</h3><div class="cw"><canvas id="c2" role="img" aria-label="กราฟวงกลมสัดส่วนการรับชม"></canvas></div></div>
+  <div class="dc"><h3>ยอดรับชมแยกตามแพลตฟอร์ม${isFiltered?`<span>${esc(selName)}</span>`:""}</h3><div class="cw"><canvas id="c1" role="img" aria-label="กราฟแท่งแนวนอนยอดรับชมแยกตามแพลตฟอร์ม"></canvas></div></div>
+  <div class="dc"><h3>สัดส่วนการรับชม${isFiltered?`<span>${esc(selName)}</span>`:""}</h3><div class="cw"><canvas id="c2" role="img" aria-label="กราฟวงกลมสัดส่วนการรับชม"></canvas></div></div>
  </div>
  <div class="dc gap"><h3>ยอดรับชมตามช่วงเวลา<span>Facebook และ YouTube</span></h3>${pm>0?'<div class="cw s"><canvas id="c3" role="img" aria-label="กราฟแท่งยอดรับชมตามช่วงเวลา"></canvas></div>':'<div class="sb" style="padding:24px 0">ยังไม่มีข้อมูลรายช่วงเวลา</div>'}</div>
- <div class="dc gap"><h3>ตารางสรุปภาพรวม</h3><div class="tr th"><span>แพลตฟอร์ม</span><span>ยอดรับชม</span><span>สัดส่วน</span></div>${sorted.map(s=>`<div class="tr"><span class="pn">${icon(s.n)}${esc(s.n)}</span><span class="n">${f(s.v)}</span><span class="pb"><span class="tk"><i style="width:${pct(s.v)}%"></i></span><em>${pct(s.v)}%</em></span></div>`).join("")}</div>
+ <div class="dc gap"><h3>ตารางสรุปภาพรวม${isFiltered?`<span>${esc(selName)}</span>`:""}</h3><div class="tr th"><span>แพลตฟอร์ม</span><span>ยอดรับชม</span><span>สัดส่วน</span></div>${sorted.map(s=>`<div class="tr"><span class="pn">${icon(s.n)}${esc(s.n)}</span><span class="n">${f(s.v)}</span><span class="pb"><span class="tk"><i style="width:${pct(s.v)}%"></i></span><em>${pct(s.v)}%</em></span></div>`).join("")}</div>
  ${D.takeaway?`<div class="dc gap"><h3>Key Takeaway</h3><p class="tk-text">${esc(D.takeaway)}</p></div>`:""}`;
  if(typeof Chart==="undefined")return;
  Chart.defaults.color="#C2BEB5";Chart.defaults.font.family="'Noto Sans Thai','Prompt',sans-serif";
  const grid="rgba(255,255,255,.07)",base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>" "+f(c.parsed.x??c.parsed.y)}}}};
  charts.push(new Chart($("#c1"),{type:"bar",data:{labels:sorted.map(s=>s.n),datasets:[{data:sorted.map(s=>s.v),backgroundColor:sorted.map((_,i)=>i?PAL[2]:PAL[0]),borderRadius:6}]},options:{...base,indexAxis:"y",scales:{x:{grid:{color:grid},ticks:{callback:v=>v.toLocaleString("en-US")}},y:{grid:{display:false}}}}}));
  charts.push(new Chart($("#c2"),{type:"doughnut",data:{labels:sorted.map(s=>s.n),datasets:[{data:sorted.map(s=>s.v),backgroundColor:PAL.slice(0,sorted.length),borderColor:"#1E1E22",borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:"62%",plugins:{legend:{position:"bottom",labels:{boxWidth:10,boxHeight:10,padding:12}},tooltip:{callbacks:{label:c=>" "+c.label+": "+pct(c.parsed)+"%"}}}}}));
- if(pm>0)charts.push(new Chart($("#c3"),{type:"bar",data:{labels:per.map(p=>[p.n,p.t]),datasets:[{data:per.map(p=>p.v),backgroundColor:per.map(p=>p.v===pm?PAL[0]:PAL[3]),borderRadius:6,maxBarThickness:90}]},options:{...base,scales:{y:{beginAtZero:true,grid:{color:grid},ticks:{callback:v=>v.toLocaleString("en-US")}},x:{grid:{display:false}}}}}));
+ if(pm>0)charts.push(new Chart($("#c3"),{type:"bar",data:{labels:per.map(p=>[p.n,p.t]),datasets:[{data:per.map(p=>p.v),backgroundColor:per.map((p,i)=>isFiltered?(i===sp?PAL[0]:PAL[5]):(p.v===pm?PAL[0]:PAL[3])),borderRadius:6,maxBarThickness:90}]},options:{...base,scales:{y:{beginAtZero:true,grid:{color:grid},ticks:{callback:v=>v.toLocaleString("en-US")}},x:{grid:{display:false}}}}}));
 }
 function route(){const d=location.hash==="#dashboard";document.body.classList.toggle("dash",d);$("#app").style.display=d?"none":"";$("#dash").style.display=d?"":"none";$("#tabD").classList.toggle("on",d);$("#tabT").classList.toggle("on",!d);renderDash()}
 window.addEventListener("hashchange",route);
